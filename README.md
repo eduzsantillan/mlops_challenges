@@ -6,6 +6,7 @@ FastAPI para inferencia de riesgo de hipertensión sobre el dataset de Kaggle:
 ## Alcance
 
 - Entrenamiento supervisado (RandomForestClassifier).
+- Tracking de entrenamiento con MLflow (params, metrics, modelo y `run_id`).
 - Feature engineering sobre variables clínicas y de estilo de vida.
 - Seguridad en inferencia (`x-api-key` + rate limit por minuto).
 - Data quality checks en entrada (schema + reglas + OOD warning).
@@ -31,7 +32,9 @@ pip install -r requirements.txt
 cp .env.example .env
 
 python3 training/download_dataset.py
-PYTHONPATH=. python3 training/train_model.py
+PYTHONPATH=. python3 training/train_model.py \
+  --mlflow-tracking-uri file:./mlruns \
+  --mlflow-experiment hypertension-risk-api
 PYTHONPATH=. uvicorn app.main:app --reload --port 8000
 ```
 
@@ -60,6 +63,23 @@ curl -s -X POST 'http://127.0.0.1:8000/predict' \
 - `GET /health`: estado de servicio y modelo cargado.
 - `POST /predict`: inferencia con controles de seguridad/calidad.
 - `GET /metrics`: snapshot de métricas operativas.
+- `GET /model-info`: features cargadas + referencia MLflow (`tracking_uri`, `experiment`, `run_id`).
+
+## MLflow (ver métricas)
+
+1. Entrena el modelo con `--mlflow-tracking-uri file:./mlruns`.
+2. Levanta UI:
+
+```bash
+cd /Users/eduzuniga/Development/mioti/mlops/challenge_1
+mlflow ui --backend-store-uri file:./mlruns --port 5000
+```
+
+3. Abre `http://127.0.0.1:5000` y revisa:
+- `roc_auc`
+- `accuracy`
+- `f1`
+- parámetros del modelo y artefacto `model`.
 
 ## Variables de entorno
 

@@ -23,6 +23,7 @@ class LoadedModel:
     model: Any
     feature_columns: list[str]
     training_stats: dict[str, dict[str, float]]
+    mlflow: dict[str, Any]
 
 
 class FeatureBuilder:
@@ -201,6 +202,7 @@ def save_model_bundle(
     training_stats: dict,
     model_path: str,
     meta_path: str,
+    mlflow_info: dict[str, Any] | None = None,
 ) -> None:
     model_path_obj = Path(model_path)
     meta_path_obj = Path(meta_path)
@@ -213,6 +215,7 @@ def save_model_bundle(
             {
                 "feature_columns": feature_columns,
                 "training_stats": training_stats,
+                "mlflow": mlflow_info or {},
             },
             f,
             indent=2,
@@ -227,4 +230,5 @@ def load_model_bundle(model_path: str, meta_path: str) -> LoadedModel:
         model=model,
         feature_columns=meta["feature_columns"],
         training_stats=meta.get("training_stats", {}),
+        mlflow=meta.get("mlflow", {}),
     )

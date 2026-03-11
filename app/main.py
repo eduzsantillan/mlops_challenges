@@ -59,6 +59,19 @@ def metrics() -> dict:
     return metrics_store.snapshot()
 
 
+@app.get("/model-info")
+def model_info() -> dict:
+    if MODEL_BUNDLE is None:
+        raise HTTPException(
+            status_code=503,
+            detail="Modelo no cargado. Ejecuta entrenamiento primero.",
+        )
+    return {
+        "feature_count": len(MODEL_BUNDLE.feature_columns),
+        "mlflow": MODEL_BUNDLE.mlflow,
+    }
+
+
 @app.post("/predict", response_model=PredictionOutput, dependencies=[Depends(enforce_rate_limit)])
 def predict(payload: PredictionInput) -> PredictionOutput:
     if MODEL_BUNDLE is None:

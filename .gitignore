@@ -1,0 +1,35 @@
+# Python
+__pycache__/
+*.py[cod]
+*$py.class
+.pytest_cache/
+.mypy_cache/
+
+# Virtual environments
+.venv/
+venv/
+
+# Environment files
+.env
+.env.*
+!.env.example
+
+# IDE
+.idea/
+.vscode/
+
+# OS
+.DS_Store
+
+# Build / packaging
+build/
+dist/
+*.egg-info/
+
+# Data and model artifacts
+data/raw/
+models/
+mlruns/
+
+# Logs
+*.log
