@@ -1,0 +1,86 @@
+{
+  "feature_columns": [
+    "age",
+    "salt_intake",
+    "stress_score",
+    "sleep_duration",
+    "bmi",
+    "bp_history_score",
+    "family_history_flag",
+    "exercise_score",
+    "smoking_score",
+    "medication_score",
+    "salt_stress_index",
+    "bmi_age_interaction",
+    "sleep_debt",
+    "stress_sleep_ratio",
+    "history_family_combo",
+    "unhealthy_lifestyle_score"
+  ],
+  "training_stats": {
+    "age": {
+      "mean": 50.34105793450882,
+      "std": 19.43714411051598
+    },
+    "salt_intake": {
+      "mean": 8.531687657430732,
+      "std": 1.99440487469454
+    },
+    "stress_score": {
+      "mean": 4.979345088161209,
+      "std": 3.1415115446543047
+    },
+    "sleep_duration": {
+      "mean": 6.452241813602016,
+      "std": 1.5418188290871575
+    },
+    "bmi": {
+      "mean": 26.015314861460958,
+      "std": 4.5117196634451
+    },
+    "bp_history_score": {
+      "mean": 0.8599496221662468,
+      "std": 1.3565896630281649
+    },
+    "family_history_flag": {
+      "mean": 0.49622166246851385,
+      "std": 0.49998572396169294
+    },
+    "exercise_score": {
+      "mean": 0.72544080604534,
+      "std": 0.7701500522101192
+    },
+    "smoking_score": {
+      "mean": 0.5722921914357683,
+      "std": 0.9039170484580885
+    },
+    "medication_score": {
+      "mean": 0.5974811083123426,
+      "std": 0.4904053767264357
+    },
+    "salt_stress_index": {
+      "mean": 42.533148614609566,
+      "std": 29.542181249152247
+    },
+    "bmi_age_interaction": {
+      "mean": 1307.5778337531485,
+      "std": 556.0129720161385
+    },
+    "sleep_debt": {
+      "mean": 0.9318387909319898,
+      "std": 1.0815717149201964
+    },
+    "stress_sleep_ratio": {
+      "mean": 0.8236265836644016,
+      "std": 0.5940578290393395
+    },
+    "history_family_combo": {
+      "mean": 0.42468513853904283,
+      "std": 1.0458001476004881
+    },
+    "unhealthy_lifestyle_score": {
+      "mean": 1.8468513853904283,
+      "std": 1.1841613897848868
+    }
+  }
+}
